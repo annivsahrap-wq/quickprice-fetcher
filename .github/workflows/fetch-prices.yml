@@ -1,0 +1,47 @@
+name: Fetch Live Prices
+
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: "Comma-separated items to search"
+        required: true
+        default: "Onion 1kg, Tomato 1kg, Milk 500ml, Sunflower Oil 1L"
+      pincode:
+        description: "Delivery Pincode"
+        required: true
+        default: "603210"
+  schedule:
+    - cron: "30 2 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Run price fetcher
+        env:
+          ITEMS: ${{ github.event.inputs.items || 'Onion 1kg, Tomato 1kg, Milk 500ml, Sunflower Oil 1L' }}
+          PINCODE: ${{ github.event.inputs.pincode || '603210' }}
+        run: python scraper.py
+
+      - name: Commit prices.json
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add prices.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update prices.json"
+          git push
