@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>QuickPrice All-in-One</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif}
+body{background:#f3f5f9;color:#111827;padding-bottom:74px}
+header{background:#0f172a;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:17px;font-weight:700}
+.badge{background:#10b981;color:#fff;font-size:11px;padding:3px 8px;border-radius:12px;font-weight:600}
+.wrap{padding:12px}
+.search-box{display:flex;gap:8px;margin-bottom:10px}
+input,select{flex:1;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;background:#fff}
+.chips,.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip,.pill{padding:6px 11px;border-radius:18px;border:1px solid #cbd5e1;background:#fff;font-size:12px;font-weight:600;color:#334155}
+.pill.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.pill.add{background:#f97316;color:#fff;border-color:#f97316}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.card-title{font-size:14px;font-weight:700}
+.card-cat{font-size:11px;color:#64748b}
+.btn{display:block;text-align:center;text-decoration:none;background:#2563eb;color:#fff;padding:8px;border-radius:8px;font-size:13px;font-weight:600;border:none;width:100%}
+.btn-green{background:#10b981}
+.btn-gray{background:#e2e8f0;color:#1e293b}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:8px 0}
+.tab{background:none;border:none;font-size:11px;font-weight:600;color:#64748b;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab.active{color:#2563eb}
+.panel{display:none}.panel.active{display:block}
+.row{display:flex;gap:8px;margin-bottom:8px}
+.log-item{background:#fff;padding:10px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.cheapest{border:2px solid #10b981;background:#ecfdf5}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>&#9889; QuickPrice All-in-One</h1>
+  <span class="badge" id="appCount">22 Apps</span>
+</header>
+
+<div class="wrap">
+  <div id="tab-compare" class="panel active">
+    <div class="search-box">
+      <input id="q" type="text" placeholder="Search Onion, Oil, Wifi AC..." value="Onion 1kg">
+      <button class="btn btn-gray" style="width:auto;padding:0 12px" onclick="document.getElementById('q').value='';renderGrid()">X</button>
+    </div>
+    <div class="chips">
+      <button class="chip" onclick="setQ('Onion 1kg')">Onion 1kg</button>
+      <button class="chip" onclick="setQ('Tomato 1kg')">Tomato 1kg</button>
+      <button class="chip" onclick="setQ('Milk 500ml')">Milk 500ml</button>
+      <button class="chip" onclick="setQ('Sunflower Oil 1L')">Oil 1L</button>
+    </div>
+    <div class="pills" id="catPills">
+      <button class="pill active" onclick="setCat('All',this)">All</button>
+      <button class="pill" onclick="setCat('Grocery',this)">Grocery</button>
+      <button class="pill" onclick="setCat('Shopping',this)">Shopping</button>
+      <button class="pill" onclick="setCat('Pharmacy',this)">Pharmacy</button>
+      <button class="pill" onclick="setCat('Custom',this)">Custom</button>
+      <button class="pill add" onclick="document.getElementById('addModal').classList.add('open')">+ App</button>
+    </div>
+    <div class="grid" id="storeGrid"></div>
+  </div>
+
+  <div id="tab-live" class="panel">
+    <div class="card" style="margin-bottom:10px">
+      <div class="card-title">Live Feed (GitHub prices.json)</div>
+      <input id="feedUrl" value="https://raw.githubusercontent.com/annivsahrap-wq/quickprice-fetcher/main/prices.json">
+      <button class="btn btn-green" onclick="loadLiveFeed()">Refresh Live Prices</button>
+    </div>
+    <div id="liveResults" class="card-cat">Tap Refresh Live Prices to fetch your latest GitHub run.</div>
+  </div>
+
+  <div id="tab-calc" class="panel">
+    <div class="card">
+      <div class="card-title">Price-per-Unit Calculator</div>
+      <div class="row"><input id="pA" type="number" placeholder="Pack A Price (Rs)"><input id="wA" type="number" placeholder="Qty (g/ml/pcs)"></div>
+      <div class="row"><input id="pB" type="number" placeholder="Pack B Price (Rs)"><input id="wB" type="number" placeholder="Qty (g/ml/pcs)"></div>
+      <button class="btn" onclick="calcUnit()">Compare Deals</button>
+      <div id="calcOut" style="font-size:14px;font-weight:700;margin-top:6px"></div>
+    </div>
+  </div>
+
+  <div id="tab-log" class="panel">
+    <div class="card" style="margin-bottom:10px">
+      <div class="card-title">Log a Price</div>
+      <div class="row"><input id="logItem" placeholder="Item (e.g. Onion 1kg)"><input id="logStore" placeholder="Store"></div>
+      <div class="row"><input id="logPrice" type="number" placeholder="Price (Rs)"><button class="btn btn-green" onclick="addLog()">Save</button></div>
+    </div>
+    <div id="logList"></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('compare',this)">Compare</button>
+  <button class="tab" onclick="showTab('live',this)">Live Feed</button>
+  <button class="tab" onclick="showTab('calc',this)">Unit Calc</button>
+  <button class="tab" onclick="showTab('log',this)">Price Log</button>
+</div>
+
+<div class="modal" id="addModal">
+  <div class="modal-box">
+    <h3>Add Custom Store</h3>
+    <input id="cName" placeholder="Store Name">
+    <input id="cUrl" placeholder="URL with {q} e.g. https://site.com?s={q}">
+    <button class="btn btn-green" onclick="saveCustom()">Add Store</button>
+    <button class="btn btn-gray" onclick="document.getElementById('addModal').classList.remove('open')">Cancel</button>
+  </div>
+</div>
+
+<script>
+const BASE = [
+  {n:"QuickCompare",c:"Grocery",u:"https://quickcompare.in/?q={q}"},
+  {n:"Blinkit",c:"Grocery",u:"https://blinkit.com/s/?q={q}"},
+  {n:"Zepto",c:"Grocery",u:"https://www.zeptonow.com/search?query={q}"},
+  {n:"Swiggy Instamart",c:"Grocery",u:"https://www.swiggy.com/instamart/search?custom_back=true&query={q}"},
+  {n:"BigBasket",c:"Grocery",u:"https://www.bigbasket.com/ps/?q={q}"},
+  {n:"JioMart",c:"Grocery",u:"https://www.jiomart.com/search/{q}"},
+  {n:"DMart Ready",c:"Grocery",u:"https://www.dmart.in/search?searchTerm={q}"},
+  {n:"Amazon Fresh",c:"Grocery",u:"https://www.amazon.in/s?k={q}&i=nowstore"},
+  {n:"Flipkart Grocery",c:"Grocery",u:"https://www.flipkart.com/search?q={q}&marketplace=GROCERY"},
+  {n:"Amazon India",c:"Shopping",u:"https://www.amazon.in/s?k={q}"},
+  {n:"Flipkart",c:"Shopping",u:"https://www.flipkart.com/search?q={q}"},
+  {n:"Meesho",c:"Shopping",u:"https://www.meesho.com/search?q={q}"},
+  {n:"Myntra",c:"Shopping",u:"https://www.myntra.com/{q}"},
+  {n:"Ajio",c:"Shopping",u:"https://www.ajio.com/search/?text={q}"},
+  {n:"Shopsy",c:"Shopping",u:"https://www.shopsy.in/search?q={q}"},
+  {n:"Tata CLiQ",c:"Shopping",u:"https://www.tatacliq.com/search/?text={q}"},
+  {n:"Croma",c:"Shopping",u:"https://www.croma.com/searchB?q={q}%3Arelevance"},
+  {n:"Reliance Digital",c:"Shopping",u:"https://www.reliancedigital.in/search?q={q}"},
+  {n:"Tata 1mg",c:"Pharmacy",u:"https://www.1mg.com/search/all?name={q}"},
+  {n:"Apollo Pharmacy",c:"Pharmacy",u:"https://www.apollopharmacy.in/search-medicines/{q}"},
+  {n:"PharmEasy",c:"Pharmacy",u:"https://pharmeasy.in/search/all?name={q}"},
+  {n:"Netmeds",c:"Pharmacy",u:"https://www.netmeds.com/catalogsearch/result/{q}/all"}
+];
+let curCat = "All";
+function getStores(){
+  const custom = JSON.parse(localStorage.getItem("qp_custom") || "[]");
+  return [...BASE, ...custom];
+}
+function setQ(v){document.getElementById("q").value=v;renderGrid();}
+function setCat(c,el){
+  curCat=c;
+  document.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));
+  if(el) el.classList.add("active");
+  renderGrid();
+}
+function renderGrid(){
+  const q=encodeURIComponent(document.getElementById("q").value.trim());
+  const all=getStores();
+  document.getElementById("appCount").textContent=all.length+" Apps";
+  const list=curCat==="All"?all:all.filter(s=>s.c===curCat);
+  document.getElementById("storeGrid").innerHTML=list.map(s=>`
+    <div class="card">
+      <div><div class="card-title">${s.n}</div><div class="card-cat">${s.c}</div></div>
+      <a class="btn" href="${s.u.replace('{q}',q)}" target="_blank" rel="noopener noreferrer">Open &#8599;</a>
+    </div>`).join("");
+}
+function saveCustom(){
+  const n=document.getElementById("cName").value.trim();
+  const u=document.getElementById("cUrl").value.trim();
+  if(!n||!u) return;
+  const custom=JSON.parse(localStorage.getItem("qp_custom")||"[]");
+  custom.push({n,c:"Custom",u});
+  localStorage.setItem("qp_custom",JSON.stringify(custom));
+  document.getElementById("addModal").classList.remove("open");
+  document.getElementById("cName").value="";document.getElementById("cUrl").value="";
+  renderGrid();
+}
+function showTab(t,el){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+  document.getElementById("tab-"+t).classList.add("active");
+  el.classList.add("active");
+  if(t==="log") renderLog();
+}
+function calcUnit(){
+  const pA=+document.getElementById("pA").value, wA=+document.getElementById("wA").value;
+  const pB=+document.getElementById("pB").value, wB=+document.getElementById("wB").value;
+  if(!pA||!wA||!pB||!wB){document.getElementById("calcOut").textContent="Enter both prices and quantities.";return;}
+  const rA=pA/wA, rB=pB/wB;
+  const win=rA<rB?"Pack A is cheaper!":rB<rA?"Pack B is cheaper!":"Both cost the same!";
+  document.getElementById("calcOut").innerHTML=`<span style="color:#10b981">${win}</span> (A: Rs ${rA.toFixed(3)}/u vs B: Rs ${rB.toFixed(3)}/u)`;
+}
+function addLog(){
+  const i=document.getElementById("logItem").value.trim(), s=document.getElementById("logStore").value.trim(), p=+document.getElementById("logPrice").value;
+  if(!i||!s||!p) return;
+  const logs=JSON.parse(localStorage.getItem("qp_logs")||"[]");
+  logs.unshift({i,s,p});
+  localStorage.setItem("qp_logs",JSON.stringify(logs));
+  renderLog();
+}
+function renderLog(){
+  const logs=JSON.parse(localStorage.getItem("qp_logs")||"[]");
+  const min=logs.length?Math.min(...logs.map(x=>x.p)):0;
+  document.getElementById("logList").innerHTML=logs.map(x=>`<div class="log-item ${x.p===min?'cheapest':''}"><div><b>${x.i}</b><br><small>${x.s}</small></div><b>Rs ${x.p}</b></div>`).join("");
+}
+async function loadLiveFeed(){
+  const out=document.getElementById("liveResults");
+  out.textContent="Loading...";
+  try{
+    const r=await fetch(document.getElementById("feedUrl").value.trim());
+    const d=await r.json();
+    let html=`<div class="card" style="margin-bottom:8px"><b>Updated:</b> ${d.updated_at||'-'} | <b>Pincode:</b> ${d.pincode||'-'}</div>`;
+    for(const [item,arr] of Object.entries(d.products||{})){
+      html+=`<div class="card" style="margin-bottom:8px"><div class="card-title">${item}</div>`+
+        arr.map(x=>`<div class="row" style="justify-content:space-between;margin:2px 0"><span>${x.store}</span><a href="${x.url}" target="_blank">${x.price?'Rs '+x.price:x.status}</a></div>`).join("")+`</div>`;
+    }
+    out.innerHTML=html;
+  }catch(e){out.textContent="Could not load prices.json yet. Run the GitHub Action once first.";}
+}
+document.getElementById("q").addEventListener("input",renderGrid);
+renderGrid();
+</script>
+</body>
+</html>
