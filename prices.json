@@ -1,13 +1,182 @@
 {
-  "updated_at": "2026-12-24 02:11 UTC",
+  "updated_at": "2026-12-24 09:12 UTC",
   "pincode": "603210",
   "products": {
     "Onion 1kg": [
-      {"store": "BigBasket", "price": 42, "status": "sample", "url": "https://www.bigbasket.com/ps/?q=Onion%201kg"},
-      {"store": "JioMart", "price": 39, "status": "sample", "url": "https://www.jiomart.com/search/Onion%201kg"},
-      {"store": "Blinkit", "price": 45, "status": "sample", "url": "https://blinkit.com/s/?q=Onion%201kg"},
-      {"store": "Zepto", "price": 44, "status": "sample", "url": "https://www.zeptonow.com/search?query=Onion%201kg"},
-      {"store": "Swiggy Instamart", "price": 43, "status": "sample", "url": "https://www.swiggy.com/instamart/search?query=Onion%201kg"}
+      {
+        "store": "Blinkit",
+        "price": null,
+        "status": "blocked_403",
+        "url": "https://blinkit.com/s/?q=Onion%201kg"
+      },
+      {
+        "store": "Zepto",
+        "price": null,
+        "status": "blocked_202",
+        "url": "https://www.zeptonow.com/search?query=Onion%201kg"
+      },
+      {
+        "store": "Swiggy Instamart",
+        "price": null,
+        "status": "blocked_202",
+        "url": "https://www.swiggy.com/instamart/search?query=Onion%201kg"
+      },
+      {
+        "store": "BigBasket",
+        "price": null,
+        "status": "blocked_403",
+        "url": "https://www.bigbasket.com/ps/?q=Onion%201kg"
+      },
+      {
+        "store": "JioMart",
+        "price": null,
+        "status": "reachable",
+        "url": "https://www.jiomart.com/search/Onion%201kg"
+      },
+      {
+        "store": "Amazon",
+        "price": null,
+        "status": "blocked_503",
+        "url": "https://www.amazon.in/s?k=Onion%201kg"
+      },
+      {
+        "store": "Flipkart",
+        "price": null,
+        "status": "reachable",
+        "url": "https://www.flipkart.com/search?q=Onion%201kg"
+      }
+    ],
+    "Tomato 1kg": [
+      {
+        "store": "Blinkit",
+        "price": null,
+        "status": "blocked_403",
+        "url": "https://blinkit.com/s/?q=Tomato%201kg"
+      },
+      {
+        "store": "Zepto",
+        "price": null,
+        "status": "blocked_202",
+        "url": "https://www.zeptonow.com/search?query=Tomato%201kg"
+      },
+      {
+        "store": "Swiggy Instamart",
+        "price": null,
+        "status": "blocked_202",
+        "url": "https://www.swiggy.com/instamart/search?query=Tomato%201kg"
+      },
+      {
+        "store": "BigBasket",
+        "price": null,
+        "status": "blocked_403",
+        "url": "https://www.bigbasket.com/ps/?q=Tomato%201kg"
+      },
+      {
+        "store": "JioMart",
+        "price": null,
+        "status": "reachable",
+        "url": "https://www.jiomart.com/search/Tomato%201kg"
+      },
+      {
+        "store": "Amazon",
+        "price": null,
+        "status": "reachable",
+        "url": "https://www.amazon.in/s?k=Tomato%201kg"
+      },
+      {
+        "store": "Flipkart",
+        "price": null,
+        "status": "reachable",
+        "url": "https://www.flipkart.com/search?q=Tomato%201kg"
+      }
+    ],
+    "Milk 500ml": [
+      {
+        "store": "Blinkit",
+        "price": null,
+        "status": "blocked_403",
+        "url": "https://blinkit.com/s/?q=Milk%20500ml"
+      },
+      {
+        "store": "Zepto",
+        "price": null,
+        "status": "blocked_202",
+        "url": "https://www.zeptonow.com/search?query=Milk%20500ml"
+      },
+      {
+        "store": "Swiggy Instamart",
+        "price": null,
+        "status": "blocked_202",
+        "url": "https://www.swiggy.com/instamart/search?query=Milk%20500ml"
+      },
+      {
+        "store": "BigBasket",
+        "price": null,
+        "status": "blocked_403",
+        "url": "https://www.bigbasket.com/ps/?q=Milk%20500ml"
+      },
+      {
+        "store": "JioMart",
+        "price": null,
+        "status": "reachable",
+        "url": "https://www.jiomart.com/search/Milk%20500ml"
+      },
+      {
+        "store": "Amazon",
+        "price": null,
+        "status": "reachable",
+        "url": "https://www.amazon.in/s?k=Milk%20500ml"
+      },
+      {
+        "store": "Flipkart",
+        "price": null,
+        "status": "reachable",
+        "url": "https://www.flipkart.com/search?q=Milk%20500ml"
+      }
+    ],
+    "Sunflower Oil 1L": [
+      {
+        "store": "Blinkit",
+        "price": null,
+        "status": "blocked_403",
+        "url": "https://blinkit.com/s/?q=Sunflower%20Oil%201L"
+      },
+      {
+        "store": "Zepto",
+        "price": null,
+        "status": "blocked_202",
+        "url": "https://www.zeptonow.com/search?query=Sunflower%20Oil%201L"
+      },
+      {
+        "store": "Swiggy Instamart",
+        "price": null,
+        "status": "blocked_202",
+        "url": "https://www.swiggy.com/instamart/search?query=Sunflower%20Oil%201L"
+      },
+      {
+        "store": "BigBasket",
+        "price": null,
+        "status": "blocked_403",
+        "url": "https://www.bigbasket.com/ps/?q=Sunflower%20Oil%201L"
+      },
+      {
+        "store": "JioMart",
+        "price": null,
+        "status": "reachable",
+        "url": "https://www.jiomart.com/search/Sunflower%20Oil%201L"
+      },
+      {
+        "store": "Amazon",
+        "price": null,
+        "status": "reachable",
+        "url": "https://www.amazon.in/s?k=Sunflower%20Oil%201L"
+      },
+      {
+        "store": "Flipkart",
+        "price": null,
+        "status": "reachable",
+        "url": "https://www.flipkart.com/search?q=Sunflower%20Oil%201L"
+      }
     ]
   }
 }
