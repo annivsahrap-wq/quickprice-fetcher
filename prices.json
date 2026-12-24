@@ -1,0 +1,13 @@
+{
+  "updated_at": "2026-12-24 02:11 UTC",
+  "pincode": "603210",
+  "products": {
+    "Onion 1kg": [
+      {"store": "BigBasket", "price": 42, "status": "sample", "url": "https://www.bigbasket.com/ps/?q=Onion%201kg"},
+      {"store": "JioMart", "price": 39, "status": "sample", "url": "https://www.jiomart.com/search/Onion%201kg"},
+      {"store": "Blinkit", "price": 45, "status": "sample", "url": "https://blinkit.com/s/?q=Onion%201kg"},
+      {"store": "Zepto", "price": 44, "status": "sample", "url": "https://www.zeptonow.com/search?query=Onion%201kg"},
+      {"store": "Swiggy Instamart", "price": 43, "status": "sample", "url": "https://www.swiggy.com/instamart/search?query=Onion%201kg"}
+    ]
+  }
+}
