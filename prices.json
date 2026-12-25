@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 09:12 UTC",
+  "updated_at": "2026-12-25 09:23 UTC",
   "pincode": "603210",
   "products": {
     "Onion 1kg": [
@@ -80,7 +80,7 @@
       {
         "store": "Amazon",
         "price": null,
-        "status": "reachable",
+        "status": "blocked_503",
         "url": "https://www.amazon.in/s?k=Tomato%201kg"
       },
       {
@@ -124,7 +124,7 @@
       {
         "store": "Amazon",
         "price": null,
-        "status": "reachable",
+        "status": "blocked_503",
         "url": "https://www.amazon.in/s?k=Milk%20500ml"
       },
       {
@@ -168,7 +168,7 @@
       {
         "store": "Amazon",
         "price": null,
-        "status": "reachable",
+        "status": "blocked_503",
         "url": "https://www.amazon.in/s?k=Sunflower%20Oil%201L"
       },
       {
